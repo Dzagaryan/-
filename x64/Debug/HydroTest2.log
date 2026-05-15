@@ -1,0 +1,89 @@
+﻿  HydroTest2.cpp
+D:\VisualStdudio\HydroTest2\HydroTest2.cpp(150,50): warning C4244: аргумент: преобразование "double" в "int", возможна потеря данных
+D:\VisualStdudio\HydroTest2\HydroTest2.cpp(150,88): warning C4244: аргумент: преобразование "double" в "int", возможна потеря данных
+D:\VisualStdudio\HydroTest2\HydroTest2.cpp(151,37): warning C4244: аргумент: преобразование "double" в "const unsigned __int64", возможна потеря данных
+D:\VisualStdudio\HydroTest2\HydroTest2.cpp(151,58): warning C4244: аргумент: преобразование "double" в "const unsigned __int64", возможна потеря данных
+D:\VisualStdudio\HydroTest2\HydroTest2.cpp(151,84): warning C4244: аргумент: преобразование "double" в "const unsigned __int64", возможна потеря данных
+D:\VisualStdudio\HydroTest2\HydroTest2.cpp(151,99): warning C4244: аргумент: преобразование "double" в "const unsigned __int64", возможна потеря данных
+D:\VisualStdudio\HydroTest2\HydroTest2.cpp(151,116): warning C4244: аргумент: преобразование "double" в "const unsigned __int64", возможна потеря данных
+D:\VisualStdudio\HydroTest2\HydroTest2.cpp(151,138): warning C4244: аргумент: преобразование "double" в "const unsigned __int64", возможна потеря данных
+D:\VisualStdudio\HydroTest2\HydroTest2.cpp(174,20): warning C4244: аргумент: преобразование "double" в "const unsigned __int64", возможна потеря данных
+D:\VisualStdudio\HydroTest2\HydroTest2.cpp(174,64): warning C4244: аргумент: преобразование "double" в "const unsigned __int64", возможна потеря данных
+D:\VisualStdudio\HydroTest2\HydroTest2.cpp(175,20): warning C4244: аргумент: преобразование "double" в "const unsigned __int64", возможна потеря данных
+D:\VisualStdudio\HydroTest2\HydroTest2.cpp(175,64): warning C4244: аргумент: преобразование "double" в "const unsigned __int64", возможна потеря данных
+D:\VisualStdudio\HydroTest2\HydroTest2.cpp(215,37): warning C4244: аргумент: преобразование "double" в "const unsigned __int64", возможна потеря данных
+D:\VisualStdudio\HydroTest2\HydroTest2.cpp(215,58): warning C4244: аргумент: преобразование "double" в "const unsigned __int64", возможна потеря данных
+D:\VisualStdudio\HydroTest2\HydroTest2.cpp(215,84): warning C4244: аргумент: преобразование "double" в "const unsigned __int64", возможна потеря данных
+D:\VisualStdudio\HydroTest2\HydroTest2.cpp(215,99): warning C4244: аргумент: преобразование "double" в "const unsigned __int64", возможна потеря данных
+D:\VisualStdudio\HydroTest2\HydroTest2.cpp(215,116): warning C4244: аргумент: преобразование "double" в "const unsigned __int64", возможна потеря данных
+D:\VisualStdudio\HydroTest2\HydroTest2.cpp(215,138): warning C4244: аргумент: преобразование "double" в "const unsigned __int64", возможна потеря данных
+D:\VisualStdudio\HydroTest2\HydroTest2.cpp(216,37): warning C4244: аргумент: преобразование "double" в "const unsigned __int64", возможна потеря данных
+D:\VisualStdudio\HydroTest2\HydroTest2.cpp(216,63): warning C4244: аргумент: преобразование "double" в "const unsigned __int64", возможна потеря данных
+D:\VisualStdudio\HydroTest2\HydroTest2.cpp(216,94): warning C4244: аргумент: преобразование "double" в "const unsigned __int64", возможна потеря данных
+D:\VisualStdudio\HydroTest2\HydroTest2.cpp(216,114): warning C4244: аргумент: преобразование "double" в "const unsigned __int64", возможна потеря данных
+D:\VisualStdudio\HydroTest2\HydroTest2.cpp(216,136): warning C4244: аргумент: преобразование "double" в "const unsigned __int64", возможна потеря данных
+D:\VisualStdudio\HydroTest2\HydroTest2.cpp(216,163): warning C4244: аргумент: преобразование "double" в "const unsigned __int64", возможна потеря данных
+D:\VisualStdudio\HydroTest2\HydroTest2.cpp(260,33): warning C4244: аргумент: преобразование "double" в "const unsigned __int64", возможна потеря данных
+D:\VisualStdudio\HydroTest2\HydroTest2.cpp(260,65): warning C4244: аргумент: преобразование "double" в "const unsigned __int64", возможна потеря данных
+D:\VisualStdudio\HydroTest2\HydroTest2.cpp(260,97): warning C4244: аргумент: преобразование "double" в "const unsigned __int64", возможна потеря данных
+D:\VisualStdudio\HydroTest2\HydroTest2.cpp(260,135): warning C4244: аргумент: преобразование "double" в "const unsigned __int64", возможна потеря данных
+D:\VisualStdudio\HydroTest2\HydroTest2.cpp(260,162): warning C4244: аргумент: преобразование "double" в "const unsigned __int64", возможна потеря данных
+D:\VisualStdudio\HydroTest2\HydroTest2.cpp(260,191): warning C4244: аргумент: преобразование "double" в "const unsigned __int64", возможна потеря данных
+D:\VisualStdudio\HydroTest2\HydroTest2.cpp(262,27): warning C4244: аргумент: преобразование "double" в "int", возможна потеря данных
+D:\VisualStdudio\HydroTest2\HydroTest2.cpp(433,51): warning C4244: аргумент: преобразование "double" в "const unsigned __int64", возможна потеря данных
+D:\VisualStdudio\HydroTest2\HydroTest2.cpp(433,73): warning C4244: аргумент: преобразование "double" в "const unsigned __int64", возможна потеря данных
+D:\VisualStdudio\HydroTest2\HydroTest2.cpp(433,95): warning C4244: аргумент: преобразование "double" в "const unsigned __int64", возможна потеря данных
+D:\VisualStdudio\HydroTest2\HydroTest2.cpp(433,117): warning C4244: аргумент: преобразование "double" в "const unsigned __int64", возможна потеря данных
+D:\VisualStdudio\HydroTest2\HydroTest2.cpp(434,32): warning C4244: аргумент: преобразование "double" в "const unsigned __int64", возможна потеря данных
+D:\VisualStdudio\HydroTest2\HydroTest2.cpp(434,79): warning C4244: аргумент: преобразование "double" в "const unsigned __int64", возможна потеря данных
+D:\VisualStdudio\HydroTest2\HydroTest2.cpp(434,101): warning C4244: аргумент: преобразование "double" в "const unsigned __int64", возможна потеря данных
+D:\VisualStdudio\HydroTest2\HydroTest2.cpp(434,132): warning C4244: аргумент: преобразование "double" в "const unsigned __int64", возможна потеря данных
+D:\VisualStdudio\HydroTest2\HydroTest2.cpp(434,181): warning C4244: аргумент: преобразование "double" в "const unsigned __int64", возможна потеря данных
+D:\VisualStdudio\HydroTest2\HydroTest2.cpp(434,203): warning C4244: аргумент: преобразование "double" в "const unsigned __int64", возможна потеря данных
+D:\VisualStdudio\HydroTest2\HydroTest2.cpp(434,227): warning C4244: аргумент: преобразование "double" в "const unsigned __int64", возможна потеря данных
+D:\VisualStdudio\HydroTest2\HydroTest2.cpp(443,32): warning C4244: аргумент: преобразование "double" в "const unsigned __int64", возможна потеря данных
+D:\VisualStdudio\HydroTest2\HydroTest2.cpp(443,242): warning C4244: аргумент: преобразование "double" в "const unsigned __int64", возможна потеря данных
+D:\VisualStdudio\HydroTest2\HydroTest2.cpp(443,264): warning C4244: аргумент: преобразование "double" в "const unsigned __int64", возможна потеря данных
+D:\VisualStdudio\HydroTest2\HydroTest2.cpp(443,302): warning C4244: аргумент: преобразование "double" в "const unsigned __int64", возможна потеря данных
+D:\VisualStdudio\HydroTest2\HydroTest2.cpp(443,324): warning C4244: аргумент: преобразование "double" в "const unsigned __int64", возможна потеря данных
+D:\VisualStdudio\HydroTest2\HydroTest2.cpp(443,348): warning C4244: аргумент: преобразование "double" в "const unsigned __int64", возможна потеря данных
+D:\VisualStdudio\HydroTest2\HydroTest2.cpp(447,24): warning C4244: инициализация: преобразование "double" в "int", возможна потеря данных
+D:\VisualStdudio\HydroTest2\HydroTest2.cpp(537,50): warning C4244: аргумент: преобразование "double" в "int", возможна потеря данных
+D:\VisualStdudio\HydroTest2\HydroTest2.cpp(537,88): warning C4244: аргумент: преобразование "double" в "int", возможна потеря данных
+D:\VisualStdudio\HydroTest2\HydroTest2.cpp(538,37): warning C4244: аргумент: преобразование "double" в "const unsigned __int64", возможна потеря данных
+D:\VisualStdudio\HydroTest2\HydroTest2.cpp(538,58): warning C4244: аргумент: преобразование "double" в "const unsigned __int64", возможна потеря данных
+D:\VisualStdudio\HydroTest2\HydroTest2.cpp(538,84): warning C4244: аргумент: преобразование "double" в "const unsigned __int64", возможна потеря данных
+D:\VisualStdudio\HydroTest2\HydroTest2.cpp(538,99): warning C4244: аргумент: преобразование "double" в "const unsigned __int64", возможна потеря данных
+D:\VisualStdudio\HydroTest2\HydroTest2.cpp(538,116): warning C4244: аргумент: преобразование "double" в "const unsigned __int64", возможна потеря данных
+D:\VisualStdudio\HydroTest2\HydroTest2.cpp(538,138): warning C4244: аргумент: преобразование "double" в "const unsigned __int64", возможна потеря данных
+D:\VisualStdudio\HydroTest2\HydroTest2.cpp(561,20): warning C4244: аргумент: преобразование "double" в "const unsigned __int64", возможна потеря данных
+D:\VisualStdudio\HydroTest2\HydroTest2.cpp(561,64): warning C4244: аргумент: преобразование "double" в "const unsigned __int64", возможна потеря данных
+D:\VisualStdudio\HydroTest2\HydroTest2.cpp(562,20): warning C4244: аргумент: преобразование "double" в "const unsigned __int64", возможна потеря данных
+D:\VisualStdudio\HydroTest2\HydroTest2.cpp(562,64): warning C4244: аргумент: преобразование "double" в "const unsigned __int64", возможна потеря данных
+D:\VisualStdudio\HydroTest2\HydroTest2.cpp(602,37): warning C4244: аргумент: преобразование "double" в "const unsigned __int64", возможна потеря данных
+D:\VisualStdudio\HydroTest2\HydroTest2.cpp(602,63): warning C4244: аргумент: преобразование "double" в "const unsigned __int64", возможна потеря данных
+D:\VisualStdudio\HydroTest2\HydroTest2.cpp(602,94): warning C4244: аргумент: преобразование "double" в "const unsigned __int64", возможна потеря данных
+D:\VisualStdudio\HydroTest2\HydroTest2.cpp(602,114): warning C4244: аргумент: преобразование "double" в "const unsigned __int64", возможна потеря данных
+D:\VisualStdudio\HydroTest2\HydroTest2.cpp(602,136): warning C4244: аргумент: преобразование "double" в "const unsigned __int64", возможна потеря данных
+D:\VisualStdudio\HydroTest2\HydroTest2.cpp(602,163): warning C4244: аргумент: преобразование "double" в "const unsigned __int64", возможна потеря данных
+D:\VisualStdudio\HydroTest2\HydroTest2.cpp(695,28): warning C4244: аргумент: преобразование "double" в "const unsigned __int64", возможна потеря данных
+D:\VisualStdudio\HydroTest2\HydroTest2.cpp(695,268): warning C4244: аргумент: преобразование "double" в "const unsigned __int64", возможна потеря данных
+D:\VisualStdudio\HydroTest2\HydroTest2.cpp(695,290): warning C4244: аргумент: преобразование "double" в "const unsigned __int64", возможна потеря данных
+D:\VisualStdudio\HydroTest2\HydroTest2.cpp(695,322): warning C4244: аргумент: преобразование "double" в "const unsigned __int64", возможна потеря данных
+D:\VisualStdudio\HydroTest2\HydroTest2.cpp(695,355): warning C4244: аргумент: преобразование "double" в "const unsigned __int64", возможна потеря данных
+D:\VisualStdudio\HydroTest2\HydroTest2.cpp(695,385): warning C4244: аргумент: преобразование "double" в "const unsigned __int64", возможна потеря данных
+D:\VisualStdudio\HydroTest2\HydroTest2.cpp(695,412): warning C4244: аргумент: преобразование "double" в "const unsigned __int64", возможна потеря данных
+D:\VisualStdudio\HydroTest2\HydroTest2.cpp(699,28): warning C4244: аргумент: преобразование "double" в "const unsigned __int64", возможна потеря данных
+D:\VisualStdudio\HydroTest2\HydroTest2.cpp(699,151): warning C4244: аргумент: преобразование "double" в "const unsigned __int64", возможна потеря данных
+D:\VisualStdudio\HydroTest2\HydroTest2.cpp(699,173): warning C4244: аргумент: преобразование "double" в "const unsigned __int64", возможна потеря данных
+D:\VisualStdudio\HydroTest2\HydroTest2.cpp(699,196): warning C4244: аргумент: преобразование "double" в "const unsigned __int64", возможна потеря данных
+D:\VisualStdudio\HydroTest2\HydroTest2.cpp(703,20): warning C4244: инициализация: преобразование "double" в "int", возможна потеря данных
+D:\VisualStdudio\HydroTest2\HydroTest2.cpp(603,69): warning C4101: left: неиспользованная локальная переменная
+D:\VisualStdudio\HydroTest2\HydroTest2.cpp(603,12): warning C4101: R: неиспользованная локальная переменная
+D:\VisualStdudio\HydroTest2\HydroTest2.cpp(603,75): warning C4101: v_squared: неиспользованная локальная переменная
+D:\VisualStdudio\HydroTest2\HydroTest2.cpp(603,56): warning C4101: v_half_next: неиспользованная локальная переменная
+D:\VisualStdudio\HydroTest2\HydroTest2.cpp(603,15): warning C4101: R_prev: неиспользованная локальная переменная
+D:\VisualStdudio\HydroTest2\HydroTest2.cpp(603,23): warning C4101: R_next: неиспользованная локальная переменная
+D:\VisualStdudio\HydroTest2\HydroTest2.cpp(603,31): warning C4101: p_weighted: неиспользованная локальная переменная
+D:\VisualStdudio\HydroTest2\HydroTest2.cpp(603,43): warning C4101: v_half_prev: неиспользованная локальная переменная
+  HydroTest2.vcxproj -> D:\VisualStdudio\HydroTest2\x64\Debug\HydroTest2.exe
