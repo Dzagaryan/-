@@ -132,7 +132,16 @@ struct StepResult {
     bool ok = false;
     bool converged = false;
     int iterations = 0;
-    double defect = numeric_limits<double>::infinity();
+
+    // defect_norm <= 1 means the stopping rule
+    // |y^{k+1}-y^k| <= eps1*|y^k| + eps2 is satisfied.
+    double defect_norm = numeric_limits<double>::infinity();
+
+    // These two values are printed only for diagnostics.
+    double max_abs_change = numeric_limits<double>::infinity();
+    double max_rel_change = numeric_limits<double>::infinity();
+    double last_relaxation = numeric_limits<double>::quiet_NaN();
+
     string message;
 };
 
@@ -153,6 +162,11 @@ static double getParam(const unordered_map<string, double>& params,
                        double fallback) {
     auto it = params.find(name);
     return it == params.end() ? fallback : it->second;
+}
+
+static bool hasParam(const unordered_map<string, double>& params,
+                     const string& name) {
+    return params.find(name) != params.end();
 }
 
 static bool isFiniteVector(const vector<double>& values) {
@@ -191,39 +205,77 @@ public:
         writeCsvHeader(csv);
         writeCsv(csv, 0.0);
 
+        int accepted_substeps = 0;
+        int rejected_substeps = 0;
         int max_iter_used = 0;
+        double current_time = 0.0;
+        const double time_tol = 1e-13 * max(1.0, Tmax_);
+
         for (int j = 1; j < cnt_t_; ++j) {
-            State next;
-            StepResult res = tryImplicitStep(tau_, gridt_[static_cast<size_t>(j)], next);
-            if (!res.ok || !res.converged) {
-                ostringstream os;
-                os << "iteration process did not converge at time step " << j
-                   << ", t=" << setprecision(17) << gridt_[static_cast<size_t>(j)]
-                   << ", iter=" << res.iterations
-                   << ", defect=" << res.defect
-                   << ", message=" << res.message;
-                throw runtime_error(os.str());
+            const double target_time = gridt_[static_cast<size_t>(j)];
+            double local_dt = min(tau_, target_time - current_time);
+            StepResult last_res;
+            int substeps_for_output = 0;
+
+            while (current_time < target_time - time_tol) {
+                double dt = min(local_dt, target_time - current_time);
+                if (!(dt > 0.0)) {
+                    throw runtime_error("non-positive internal time step");
+                }
+
+                State next;
+                StepResult res = tryImplicitStep(dt, current_time + dt, next);
+                if (res.ok && res.converged) {
+                    state_ = std::move(next);
+                    current_time += dt;
+                    if (fabs(current_time - target_time) <= time_tol) {
+                        current_time = target_time;
+                    }
+                    ++accepted_substeps;
+                    ++substeps_for_output;
+                    max_iter_used = max(max_iter_used, res.iterations);
+                    last_res = res;
+                    local_dt = min(tau_, max(dt, 1.15 * dt));
+                } else {
+                    ++rejected_substeps;
+                    local_dt = 0.5 * dt;
+                    if (local_dt < dt_min_) {
+                        ostringstream os;
+                        os << "iteration process did not converge at output layer " << j
+                           << ", target t=" << setprecision(17) << target_time
+                           << ", current t=" << current_time
+                           << ", last dt=" << dt
+                           << ", last iterations=" << res.iterations
+                           << ", last normalized defect=" << res.defect_norm
+                           << ", message=" << res.message;
+                        throw runtime_error(os.str());
+                    }
+                }
             }
 
-            state_ = std::move(next);
-            max_iter_used = max(max_iter_used, res.iterations);
             saveHistory();
-            writeCsv(csv, gridt_[static_cast<size_t>(j)]);
+            writeCsv(csv, target_time);
 
             if (debug_ || j % 20 == 0 || j == cnt_t_ - 1) {
                 cout << "step=" << setw(4) << j
-                     << " t=" << scientific << setprecision(6) << gridt_[static_cast<size_t>(j)]
-                     << " iter=" << res.iterations
-                     << " defect=" << res.defect
+                     << " t=" << scientific << setprecision(6) << target_time
+                     << " substeps=" << substeps_for_output
+                     << " iter=" << last_res.iterations
+                     << " norm_defect=" << last_res.defect_norm
+                     << " rel_change=" << last_res.max_rel_change
+                     << " omega=" << last_res.last_relaxation
                      << " R_interface=" << state_.r[static_cast<size_t>(I_)]
                      << '\n';
             }
         }
 
         writeHistoryFiles();
-        cout << "Finished: accepted=" << (cnt_t_ - 1)
-             << ", rejected=0"
+        cout << "Finished: output_layers=" << (cnt_t_ - 1)
+             << ", accepted_substeps=" << accepted_substeps
+             << ", rejected_substeps=" << rejected_substeps
              << ", max_iter=" << max_iter_used
+             << ", h=" << h_
+             << ", relaxation=" << relaxation_
              << ", output=solution.csv, rho.txt, pressure.txt, energy.txt, velocity.txt, r.txt\n";
     }
 
@@ -268,11 +320,12 @@ private:
     int cnt_t_ = 0;
     int N_ = 0;
     int I_ = 0;
-    int max_iter_ = 100;
+    int max_iter_ = 200;
     double Smax_ = 0.0;
     double Tmax_ = 0.0;
     double h_ = 0.0;
     double tau_ = 0.0;
+    double dt_min_ = 1e-12;
     double sigma_ = 0.5;
     double eps1_ = 1e-5;
     double eps2_ = 1e-12;
@@ -319,8 +372,10 @@ private:
         gutype_ = getParam(params_, "Gutype", 1.0);
         history_enabled_ = (getParam(params_, "History", 1.0) != 0.0);
         debug_ = (getParam(params_, "debug", 0.0) != 0.0);
-        relaxation_ = getParam(params_, "relaxation", 0.5);
-        max_iter_ = static_cast<int>(llround(getParam(params_, "max_iter", 100.0)));
+        const bool user_relaxation = hasParam(params_, "relaxation");
+        relaxation_ = getParam(params_, "relaxation", 0.0);
+        max_iter_ = static_cast<int>(llround(getParam(params_, "max_iter", 200.0)));
+        dt_min_ = getParam(params_, "dt_min", 1e-12);
 
         if (cnt_s_ < 5) {
             throw runtime_error("cnt_s must be at least 5");
@@ -334,21 +389,44 @@ private:
         if (!(eps1_ >= 0.0) || !(eps2_ >= 0.0)) {
             throw runtime_error("eps1 and eps2 must be non-negative");
         }
-        if (!(relaxation_ > 0.0 && relaxation_ <= 1.0)) {
+        if (user_relaxation && !(relaxation_ > 0.0 && relaxation_ <= 1.0)) {
             throw runtime_error("relaxation must be in (0, 1]");
         }
         if (max_iter_ < 1) {
             throw runtime_error("max_iter must be positive");
         }
+        if (!(dt_min_ > 0.0)) {
+            throw runtime_error("dt_min must be positive");
+        }
 
         N_ = cnt_s_ - 1;
         h_ = Smax_ / static_cast<double>(N_);
         tau_ = Tmax_ / static_cast<double>(cnt_t_ - 1);
+
+        // A fixed Picard relaxation (for example 0.5) is too large after grid
+        // refinement: the pressure recursion in the liquid and the gas pressure
+        // gradient contain factors that make the fixed-point map stiffer as h
+        // decreases.  The cap below was chosen from the scale of formulas
+        // (14)-(16): omega = O(h).  A per-iteration line search may reduce it
+        // even further if a raw Picard update gives negative pressure/energy.
+        const double mesh_relaxation_cap = min(0.5, max(1e-5, 0.4 * h_));
+        if (user_relaxation) {
+            relaxation_ = min(relaxation_, mesh_relaxation_cap);
+        } else {
+            relaxation_ = mesh_relaxation_cap;
+        }
+        const int recommended_max_iter = static_cast<int>(ceil(60.0 / relaxation_));
+        max_iter_ = max(max_iter_, recommended_max_iter);
         grids_ = GenerateGrid(0.0, Smax_, cnt_s_);
         gridt_ = GenerateGrid(0.0, Tmax_, cnt_t_);
         I_ = SearchIndexRazdela(grids_, c_Srazdel);
         if (I_ < 1 || I_ > N_ - 2) {
-            throw runtime_error("bad interface index: c_Srazdel must be an internal grid node and formulas (14)-(16) need I <= N-2");
+            ostringstream os;
+            os << "bad interface index: c_Srazdel=" << c_Srazdel
+               << " must be an internal grid node. With Smax=" << Smax_
+               << " choose cnt_s so that c_Srazdel/(Smax/(cnt_s-1)) is integer"
+               << " (for Smax=8 and c_Srazdel=4 use odd cnt_s: 9, 17, 33, 65, ...).";
+            throw runtime_error(os.str());
         }
     }
 
@@ -422,11 +500,18 @@ private:
         return -nu * rho * vs;
     }
 
-    bool checkState(const State& y, string& msg) const {
+    bool checkFiniteState(const State& y, string& msg) const {
         if (!isFiniteVector(y.r) || !isFiniteVector(y.v) || !isFiniteVector(y.rho) ||
             !isFiniteVector(y.p) || !isFiniteVector(y.energy) || !isFiniteVector(y.w) ||
             !isFiniteVector(y.g)) {
             msg = "non-finite value";
+            return false;
+        }
+        return true;
+    }
+
+    bool checkState(const State& y, string& msg) const {
+        if (!checkFiniteState(y, msg)) {
             return false;
         }
         for (int i = 0; i <= N_; ++i) {
@@ -476,13 +561,33 @@ private:
         return defect;
     }
 
-    State relaxedState(const State& raw, const State& previous_iteration) const {
-        if (relaxation_ >= 0.999999999) {
+    static void updateDeltaInfo(const vector<double>& a, const vector<double>& b,
+                                double& max_abs_change, double& max_rel_change) {
+        for (size_t i = 0; i < a.size(); ++i) {
+            const double delta = fabs(a[i] - b[i]);
+            max_abs_change = max(max_abs_change, delta);
+            max_rel_change = max(max_rel_change, delta / max(1.0, fabs(b[i])));
+        }
+    }
+
+    void stateDeltaInfo(const State& a, const State& b,
+                        double& max_abs_change, double& max_rel_change) const {
+        max_abs_change = 0.0;
+        max_rel_change = 0.0;
+        updateDeltaInfo(a.rho, b.rho, max_abs_change, max_rel_change);
+        updateDeltaInfo(a.p, b.p, max_abs_change, max_rel_change);
+        updateDeltaInfo(a.energy, b.energy, max_abs_change, max_rel_change);
+        updateDeltaInfo(a.v, b.v, max_abs_change, max_rel_change);
+        updateDeltaInfo(a.r, b.r, max_abs_change, max_rel_change);
+    }
+
+    State relaxedState(const State& raw, const State& previous_iteration, double omega) const {
+        if (omega >= 0.999999999) {
             return raw;
         }
 
         State z = raw;
-        const double a = relaxation_;
+        const double a = omega;
         auto blend = [a](vector<double>& dst, const vector<double>& x, const vector<double>& y) {
             for (size_t i = 0; i < dst.size(); ++i) {
                 dst[i] = a * x[i] + (1.0 - a) * y[i];
@@ -621,26 +726,49 @@ private:
             }
 
             string msg;
-            if (!checkState(raw, msg)) {
+            if (!checkFiniteState(raw, msg)) {
                 raw_result.message = msg;
                 return raw_result;
             }
 
             const double defect = stateDefect(raw, iteration);
             result.iterations = iter;
-            result.defect = defect;
-            if (defect <= 1.0) {
+            result.defect_norm = defect;
+            stateDeltaInfo(raw, iteration, result.max_abs_change, result.max_rel_change);
+
+            // The residual is measured for the unrelaxed fixed-point formula.
+            // Accept only if the raw formula itself is physically admissible.
+            if (defect <= 1.0 && checkState(raw, msg)) {
                 result.ok = true;
                 result.converged = true;
+                result.last_relaxation = 1.0;
                 accepted_state = std::move(raw);
                 return result;
             }
 
-            State relaxed = relaxedState(raw, iteration);
-            if (!checkState(relaxed, msg)) {
-                result.message = msg;
+            // Mesh-adaptive underrelaxation with a positivity line search.  This
+            // is the important change for refined meshes: a raw Picard update can
+            // overshoot and temporarily produce negative gas pressure/energy even
+            // though a sufficiently small step toward it is valid.
+            double omega = relaxation_;
+            State relaxed;
+            bool accepted_relaxed = false;
+            for (int ls = 0; ls < 40; ++ls) {
+                relaxed = relaxedState(raw, iteration, omega);
+                if (checkState(relaxed, msg)) {
+                    accepted_relaxed = true;
+                    break;
+                }
+                omega *= 0.5;
+            }
+            if (!accepted_relaxed) {
+                result.ok = false;
+                result.converged = false;
+                result.message = "line search failed: " + msg;
+                result.last_relaxation = omega;
                 return result;
             }
+            result.last_relaxation = omega;
             iteration = std::move(relaxed);
         }
 
@@ -736,7 +864,9 @@ private:
         result.ok = true;
         result.converged = true;
         result.iterations = 1;
-        result.defect = 0.0;
+        result.defect_norm = 0.0;
+        result.max_abs_change = 0.0;
+        result.max_rel_change = 0.0;
         return result;
     }
 
